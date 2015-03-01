@@ -1,5 +1,3 @@
-# Manual Install Guide
-
 Please note that only Linux is supported. If you want to use it under Mac OS X, there are no reasons you can't, but you'll need a DNS resolver and port redirections. You'll may want to get them from from Pow!! and/or to contribute to this project!
 
 1.
