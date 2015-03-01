@@ -4,7 +4,11 @@ Prax wouldn't exist without Sam Stephenson's Pow!! All credits go to their work 
 
 ### Port Redirections
 
+Running an application on a port lower than 1024 requires applications to run with root privileges. This prevents to run Prax as an end user, or requires sudo privileges to start or restart it, and to deal with forks and configuration to eventually run with user privileges.
 
+An alternative would require to deal with ports, which more often than not, requires to have to deal with them in your application's code (when redirecting to subdomains for example).
+
+Instead Prax relies on system TCP port redirections. A script is run with root privileges and sets some iptables rules to redirect traffic on `127.0.0.1` and `::1` for ports 80 and 443 to ports 20559 and 20558, which Prax can bind to as a user application.
 
 ### Domains and Subdomains
 
