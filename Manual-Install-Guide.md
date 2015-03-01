@@ -1,4 +1,6 @@
-Please note that only Linux is supported. If you want to use it under Mac OS X, there are no reasons you can't, but you'll need a DNS resolver and port redirections. You'll may want to get them from from Pow!! and/or to contribute to this project!
+Please note that only Linux is supported. If you want to use Prax under
+Mac OS X, you'll be missing the port redirections (ports 80 -> 20559
+and 443 -> 20558) and a DNS resolver. Contributions will be welcomed!
 
 1.
   Install the NSSWitch extension, then restart your browser:
@@ -10,9 +12,12 @@ Please note that only Linux is supported. If you want to use it under Mac OS X, 
 2.
   Install the iptables rules:
 
-    $ sudo cp install/initd /etc/init.d/prax
+    $ sudo cp install/debian/initd /etc/init.d/prax
     $ sudo update-rc.d prax defaults
     $ sudo /etc/init.d/prax start
+
+  You'll may want/need an alternative script for non sysvinit init
+  systems.
 
 3.
   Either install the Crystal 0.6.0 release, or clone and build the
