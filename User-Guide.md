@@ -40,4 +40,4 @@ If Prax finds an executable file in `~/.prax` instead of a link or a non-executa
 
 ### Monitoring
 
-Prax will monitor your applications. If a Rack or Shell applications hasn't been accessed for some time, it will terminate it. This is so your memory isn't bogged out by applications you don't use.
+Prax will monitor your applications. If a Rack or Shell applications hasn't been accessed for some time (10 minutes), it will terminate it. This is so your memory isn't bogged out by applications you don't use.
