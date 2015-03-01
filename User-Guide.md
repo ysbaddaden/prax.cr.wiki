@@ -12,7 +12,11 @@ Instead Prax relies on system TCP port redirections. A script is run with root p
 
 ### Domains and Subdomains
 
+Prax links requests to applications using domains and subdomains under the `.dev` TLD. For example an application named `circles` will be linked as `~/.prax/circles` and will be accessible as http://circle.dev/.
 
+Prax will also link any subdomain like http://www.circles.dev or http://ws.services.circles.dev so they are the same unique circles application. If Prax finds an application at `~/.prax/ws.circles` this application will be used instead of the circles application when accessing http://ws.circles.dev.
+
+Prax also supports the [xip.io](http://xip.io/) service —run by Sam Stephenson and Basecamp— which allows testing from another computer, smartphone or tablet from the same local network.
 
 ### Rack Applications
 
