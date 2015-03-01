@@ -1,0 +1,43 @@
+Prax is a proxy server that will start your Web applications and proxy requests and responses back and forth. It will eventually kill them after a timeout (10 minutes) so they don't clutter your memory forever.
+
+Prax wouldn't exist without Sam Stephenson's Pow!! All credits go to their work on this fantastic idea. Prax only exists because Pow wouldn't work on Linux.
+
+### Port Redirections
+
+
+
+### Domains and Subdomains
+
+
+
+### Rack Applications
+
+Rack applications are linked into `~/.prax` and require a valid `config.ru`. If your `config.ru` is invalid, Prax will do its best to report the error.
+
+For example:
+
+    $ cd ~/projects/myapp
+    $ prax link
+    $ firefox myapp.dev
+
+Prax supports Bundler, and will start your application using `bundle exec rackup` if a `Gemfile` can be found. Prax only starts your application, and it won't install your bundle —this is your job. Prax will do it's best to print out the problem, so you should be notified when the application won't start because bundler can't find a new version of a gem after a git pull.
+
+### Port Forwarding
+
+Prax supports forwarding requests to arbitrary ports (bound to localhost). This is particularly useful when dealing with Vagrant boxes, where Prax can't start your applications, but you still want to profit from nice domains and skip HTTP ports.
+
+Create a file in `~/.prax` instead of linking your application, and write it the port number which your application is bound to.
+
+### Public Files
+
+Prax will directly serve files from the `public` folder of your application. If your application isn't a Rack application, then Prax will serve files from the root or your project instead. This is great for fully frontend applications that don't ned a backend —like an Angular or Ember application.
+
+### Shell Applications
+
+**WARNING**: this is untested and likely to not work!
+
+If Prax finds an executable file in `~/.prax` instead of a link or a non-executable file which only contains a port number, then Prax will execute this file, providing a `PORT` environment variable, which the Web application must bind on. This should prove useful when dealing with non Ruby applications.
+
+### Monitoring
+
+Prax will monitor your applications. If a Rack or Shell applications hasn't been accessed for some time, it will terminate it. This is so your memory isn't bogged out by applications you don't use.
