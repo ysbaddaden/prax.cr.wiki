@@ -1,1 +1,2 @@
 - [User Guide](User-Guide)
+- [Troubleshooting](Troubleshooting)
