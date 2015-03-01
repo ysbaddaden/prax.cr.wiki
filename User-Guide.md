@@ -20,7 +20,7 @@ Prax also supports the [xip.io](http://xip.io/) service —run by Sam Stephenson
 
 ### Rack Applications
 
-Rack applications are linked into `~/.prax` and require a valid `config.ru`. If your `config.ru` is invalid, Prax will do its best to report the error.
+Rack applications are linked into `~/.prax` and require a valid `config.ru`. If your `config.ru` is invalid, Prax will do its best to report the error. Prax uses `rackup` to start your application, and it will rely on the Rack server you defined: thin, puma, ...
 
 For example:
 
