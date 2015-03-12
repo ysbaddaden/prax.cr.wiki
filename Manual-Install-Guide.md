@@ -20,7 +20,7 @@ and 443 -> 20558) and a DNS resolver. Contributions will be welcomed!
   systems.
 
 3.
-  Either install the Crystal 0.6.0 release, or clone and build the
+  Either install the Crystal 0.6.1 release, or clone and build the
   [master branch](https://github.com/manastech/crystal).
 
 4.
