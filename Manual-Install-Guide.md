@@ -1,6 +1,6 @@
 Please note that only Linux is supported. If you want to use Prax under
 Mac OS X, you'll be missing the port redirections (ports 80 -> 20559
-and 443 -> 20558) and a DNS resolver. Contributions will be welcomed!
+and 443 -> 20558) and a DNS resolver. Contributions are welcomed!
 
 1.
   Install the NSSWitch extension, then restart your browser:
@@ -20,7 +20,7 @@ and 443 -> 20558) and a DNS resolver. Contributions will be welcomed!
   systems.
 
 3.
-  Either install the Crystal 0.6.1 release, or clone and build the
+  Either install the Crystal 0.7.3 release, or clone and build the
   [master branch](https://github.com/manastech/crystal).
 
 4.
@@ -49,4 +49,3 @@ and 443 -> 20558) and a DNS resolver. Contributions will be welcomed!
     $ cd path/to/myapp
     $ prax link
     $ firefox myapp.dev
-
