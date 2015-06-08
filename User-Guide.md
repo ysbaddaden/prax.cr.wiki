@@ -1,22 +1,22 @@
-Prax is a proxy server that will start your Web applications and proxy requests and responses back and forth. It will eventually kill them after a timeout (10 minutes) so they don't clutter your memory forever.
+Prax is a proxy server that will start your Web applications then proxy requests and responses back and forth. It will eventually kill applications after a timeout (10 minutes) so they don't clutter your memory forever.
 
-Prax wouldn't exist without Sam Stephenson's Pow!! All credits go to their work on this fantastic idea. Prax only exists because Pow wouldn't work on Linux.
+Please note that Prax wouldn't exist without Sam Stephenson's Pow!! All credits go to their work on this fantastic idea. Prax only exists because Pow wouldn't work on Linux.
 
 ### Port Redirections
 
-Running an application on a port lower than 1024 requires applications to run with root privileges. This prevents to run Prax as an end user, or requires sudo privileges to start or restart it, and to deal with forks and configuration to eventually run with user privileges.
+Prax must be run as a user application, and can't run as root, because then your Rack applications would then be run as root... creating temporary files (at least) that you can't delete without requiring root privileges. Also, we can't bind to ports below 1024 without root privileges. Prax thus starts on the 20559 and 20558 ports.
 
-An alternative would require to deal with ports, which more often than not, requires to have to deal with them in your application's code (when redirecting to subdomains for example).
+Having to deal with ports in your applications if more often than not cumbersome: the port is quickly skipped on redirections (especially between domains); etc. Most importantly it would push the burden to the developer just for the sake of development, since we almost never have to deal with ports in production environments.
 
-Instead Prax relies on system TCP port redirections. A script is run with root privileges and sets some iptables rules to redirect traffic on `127.0.0.1` and `::1` for ports 80 and 443 to ports 20559 and 20558, which Prax can bind to as a user application.
+Prax thus relies on system TCP port redirections instead: a script is run with root privileges that sets iptables rules to redirect traffic on `127.0.0.1` and `::1` for ports 80 and 443 to ports 20559 and 20558. Prax then simply binds to those later ports, and you can transparently access `http://myapp.com` and `https://myapp.com` without thinking about ports anymore.
 
 ### Domains and Subdomains
 
-Prax links requests to applications using domains and subdomains under the `.dev` TLD. For example an application named `circles` will be linked as `~/.prax/circles` and will be accessible as http://circle.dev/.
+Prax links requests to applications using domains and subdomains under the `.dev` TLD. For example an application named `circles` will be linked as `~/.prax/circles` and will be accessible at http://circle.dev/
 
-Prax will also link any subdomain like http://www.circles.dev or http://ws.services.circles.dev so they are the same unique circles application. If Prax finds an application at `~/.prax/ws.circles` this application will be used instead of the circles application when accessing http://ws.circles.dev.
+Prax will also link any subdomain like http://www.circles.dev or http://ws.services.circles.dev so they are the same unique circles application, but if Prax finds an application at `~/.prax/ws.circles` this application will be used instead of the circles application when accessing http://ws.circles.dev.
 
-Prax also supports the [xip.io](http://xip.io/) service —run by Sam Stephenson and Basecamp— which allows testing from another computer, smartphone or tablet from the same local network.
+Prax also supports the [xip.io](http://xip.io/) service —run by Sam Stephenson and Basecamp— which allows testing from another computer, smartphone or tablet from the same local network. Your applications are then accessible at an address like http://circles.192.168.1.10.xip.io
 
 ### Rack Applications
 
@@ -38,7 +38,7 @@ Create a file in `~/.prax` instead of linking your application, and write it the
 
 ### Public Files
 
-Prax will directly serve files from the `public` folder of your application. If your application isn't a Rack application, then Prax will serve files from the root or your project instead. This is great for fully frontend applications that don't ned a backend —like an Angular or Ember application.
+Prax will directly serve files from the `public` folder of your application. If your application isn't a Rack application, then Prax will serve files from the root or your project instead. This is great for fully frontend applications that don't need a backend —like an Angular or Ember application.
 
 ### Shell Applications
 
@@ -48,4 +48,4 @@ If Prax finds an executable file in `~/.prax` instead of a link or a non-executa
 
 ### Monitoring
 
-Prax will monitor your applications. If a Rack or Shell applications hasn't been accessed for some time (10 minutes), it will terminate it. This is so your memory isn't bogged out by applications you don't use.
+Prax will monitor your applications. If a Rack or Shell applications hasn't been accessed for some time (10 minutes), it will terminate it, so your memory isn't bogged out by applications you don't use.
