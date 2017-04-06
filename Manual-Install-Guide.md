@@ -2,13 +2,16 @@ Please note that only Linux is supported. If you want to use Prax under
 Mac OS X, you'll be missing the port redirections (ports 80 -> 20559
 and 443 -> 20558) and a DNS resolver. Contributions are welcomed!
 
-1. Install the NSSWitch extension, then restart your browser:
+1. Install `dnsmasq`, and configure it to resolve `.dev` domains to localhost:
 
 ```
-$ cd ext/
-$ make
-$ sudo make install
+local=/dev/
+address=/dev/127.0.0.1
+address=/dev/::1
 ```
+
+Which you may install as `/etc/NetworkManager/dnsmasq.d/prax` or
+`/etc/dnsmasq.d/prax` depending on your system configuration.
 
 2. Install the iptables rules:
 
