@@ -12,7 +12,7 @@ Prax thus relies on system TCP port redirections instead: a script is run with r
 
 ### Domains and Subdomains
 
-Prax links requests to applications using domains and subdomains under the `.dev` TLD. For example an application named `circles` will be linked as `~/.prax/circles` and will be accessible at http://circle.dev/
+Prax links requests to applications using domains and subdomains under the `.dev` TLD. For example an application named `circles` will be linked as `~/.prax/circles` and will be accessible at http://circles.dev/
 
 Prax will also link any subdomain like http://www.circles.dev or http://ws.services.circles.dev so they are the same unique circles application, but if Prax finds an application at `~/.prax/ws.circles` this application will be used instead of the circles application when accessing http://ws.circles.dev.
 
