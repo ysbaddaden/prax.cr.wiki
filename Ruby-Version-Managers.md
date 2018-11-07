@@ -25,7 +25,7 @@ Create a `.praxconfig` file in your `$HOME` with the following contents, then re
 
 ```sh
 export PATH="$HOME/.rbenv/bin:$PATH"
-unset RUBY_VERSION
+unset RBENV_VERSION
 eval "$(rbenv init -)"
 ```
 
