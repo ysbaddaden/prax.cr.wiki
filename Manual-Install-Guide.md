@@ -44,6 +44,10 @@ $ make CRYSTAL_BIN=/path/to/crystal/bin/crystal
 ```
 $ mkdir ~/.prax
 ```
+$ cd /usr/local/bin 
+```
+$ sudo ln -s /path/to/prax/bin/prax    # Creates symbolic link so all users can use prax
+```
 
 6. Start Prax, and test that it works:
 
