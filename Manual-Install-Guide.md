@@ -44,7 +44,10 @@ $ make CRYSTAL_BIN=/path/to/crystal/bin/crystal
 ```
 $ mkdir ~/.prax
 ```
+  # change directory to add symbolic links
+```
 $ cd /usr/local/bin 
+```
 ```
 $ sudo ln -s /path/to/prax/bin/prax    # Creates symbolic link so all users can use prax
 ```
