@@ -36,3 +36,15 @@ num  target     prot opt source               destination
 1    REDIRECT   tcp      ::/0                 ::/0                 tcp dpt:80 redir ports 20559
 2    REDIRECT   tcp      ::/0                 ::/0                 tcp dpt:443 redir ports 20558
 ```
+
+
+
+### Step 3: OPENSSL
+
+If your openSSL version is 1.1.1 or you are experiencing errors with prax certificate you need to change the file prax/libexec/prax-certificate 
+
+LINE 23 --- openssl req -new -key "$ssl_path/server.key" -out "$ssl_path/server.csr" -subj "/C=/ST=/L=/O=Prax Dev Cert/OU=/CN=localhost" --- Add your Country code, STate, Locality, OrganisationUnit. If you don't want to add these replace the line with the below line 
+
+openssl req -new -key "$ssl_path/server.key" -out "$ssl_path/server.csr" -subj "/O=Prax Dev Cert/CN=localhost"
+
+save re-run prax certificate and the errors will be gone. 
