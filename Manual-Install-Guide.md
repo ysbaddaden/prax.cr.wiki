@@ -44,7 +44,7 @@ $ make CRYSTAL_BIN=/path/to/crystal/bin/crystal
 ```
 $ mkdir ~/.prax
 ```
-  # change directory to add symbolic links
+  change directory to add symbolic links
 ```
 $ cd /usr/local/bin 
 ```
